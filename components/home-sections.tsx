@@ -1,0 +1,14 @@
+'use client'
+import Link from 'next/link'
+import { ArrowRight, BadgeCheck, Headphones, PackageCheck, ShieldCheck } from 'lucide-react'
+import { useState } from 'react'
+import { brands, categories, products } from '@/lib/catalog'
+import { CategoryIcon } from './store-shell'
+import { ProductGrid, Recent } from './product-card'
+import { useStore } from './store-state'
+
+export function Categories(){return <section className="store-section category-section"><div className="section-row"><h2>Популярні категорії</h2><Link className="text-link" href="/catalog">Усі категорії <ArrowRight size={17}/></Link></div><div className="categories">{categories.map(c=><Link href={`/catalog/${c.slug}`} className="category-card" key={c.slug}><span className="category-icon"><CategoryIcon name={c.icon}/></span><span><b>{c.name}</b><small>{products.filter(p=>p.category===c.slug).length} товари</small></span><ArrowRight className="category-arrow" size={15}/></Link>)}</div></section>}
+const selections=['Хіти продажу','Новинки','Зі знижками','Для вас'] as const
+export function HomeProducts(){const [tab,setTab]=useState(0);const s=useStore();const pref=products.find(p=>p.id===s.recent[0])?.category;const list=tab===0?products.slice(0,5):tab===1?products.filter(p=>p.label==='Новинка'):tab===2?products.filter(p=>p.old):[...products].sort((a,b)=>Number(b.category===pref)-Number(a.category===pref)||b.rating-a.rating);return <><section className="store-section"><div className="section-row"><h2>Вибір покупців</h2><Link className="text-link" href={['/catalog','/new','/sale','/catalog'][tab]}>Усі товари <ArrowRight size={17}/></Link></div><div className="chips home-tabs" aria-label="Добірки товарів">{selections.map((t,i)=><button key={t} className={`chip ${tab===i?'active':''}`} aria-pressed={tab===i} onClick={()=>setTab(i)}>{t}</button>)}</div><ProductGrid items={list.slice(0,5)}/></section><Recent/></>}
+export function Benefits(){return <div className="benefits">{[[BadgeCheck,'Перевірені бренди','Зрозумілі характеристики'],[PackageCheck,'Доставка по Україні','До відділення або кур’єром'],[ShieldCheck,'Гарантія виробника','Для моделей з гарантією'],[Headphones,'Підтримка','Допоможемо порівняти']].map(([Icon,title,sub])=>{const C=Icon as typeof BadgeCheck;return <Link key={String(title)} href={title==='Доставка по Україні'?'/info/delivery':title==='Гарантія виробника'?'/info/returns':title==='Підтримка'?'/info/contacts':'/brands'}><C size={22}/><span><b>{String(title)}</b><small>{String(sub)}</small></span></Link>})}</div>}
+export function BrandStrip(){return <section className="store-section"><div className="section-row"><h2>Популярні бренди</h2><Link className="text-link" href="/brands">Усі бренди <ArrowRight size={17}/></Link></div><div className="brand-strip">{brands.map(b=><Link href={`/brands/${encodeURIComponent(b)}`} key={b}>{b}</Link>)}</div></section>}
