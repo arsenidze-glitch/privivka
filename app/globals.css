@@ -124,3 +124,119 @@ label:not(.sr-only){font-weight:750}input:not([type=checkbox]):not([type=radio])
   .fieldbook .editorial-grid,.fieldbook .lower-home {grid-template-columns:1fr}
   .fieldbook .lower-home>div+div {border-inline-start:0;border-top:1px solid var(--fieldbook-rule)}
 }
+
+:root {
+  --surface:#fff;
+  --foreground:#1d2533;
+  --primary:#165eb9;
+  --directory-navy:#203875;
+  --directory-wash:#f4f6f8;
+  --background:var(--directory-wash);
+  --aqua:var(--primary);
+  --gold:var(--directory-wash);
+}
+
+.directory {font-size:16px}
+.directory .directory-wrap,.header[data-home] .wrap {width:min(calc(100% - 40px),1200px)}
+.header[data-home] {position:relative;top:auto;border:0;background:var(--directory-wash);color:var(--foreground)}
+.header[data-home] .utility {display:none}
+.header[data-home] .header-main {min-height:98px;gap:clamp(12px,1.5vw,24px)}
+.header[data-home] .logo {color:var(--directory-navy);font-size:39px;letter-spacing:-.065em}
+.header[data-home] .logo small {color:var(--primary);letter-spacing:.075em}
+.header[data-home] .logomark {width:47px;height:47px;border-radius:13px;background:var(--directory-navy);color:var(--surface)}
+.header[data-home] .catalog-btn {min-height:36px;margin:0;padding-inline:0;border:0;border-radius:8px;background:none;color:var(--foreground);white-space:nowrap}
+.header[data-home] .catalog-btn svg:first-child {display:none}
+.header[data-home] .catalog-btn:hover,.directory-header-links a:hover {color:var(--primary)}
+.directory-header-links {display:flex;align-items:center;gap:clamp(13px,1.9vw,29px);font-weight:700;white-space:nowrap}
+.header[data-home] .header-tools {margin-inline-start:auto}
+.header[data-home] .header-tools .bag-tool {border:1px solid var(--fieldbook-rule);background:var(--surface);color:var(--directory-navy)}
+.header[data-home] .header-tools .bag-tool i {background:var(--directory-navy);color:var(--surface)}
+.header[data-home] .mega {top:100%}
+
+.directory-hero {text-align:center;background:var(--directory-wash);color:var(--foreground);padding-block:37px 40px}
+.directory-hero h1 {font-size:clamp(31px,4vw,47px);letter-spacing:-.045em;line-height:1.12;text-wrap:balance}
+.directory-hero p {margin-top:9px;text-wrap:pretty}
+.directory-search {width:min(100%,840px);margin:17px auto 0;display:flex;align-items:stretch;min-height:56px;border:1px solid var(--fieldbook-rule);border-radius:12px;background:var(--surface);color:var(--foreground)}
+.directory-search:focus-within {outline:2px solid var(--primary);outline-offset:2px}
+.directory-search input {width:100%;min-width:0;padding-inline:15px;border:0;background:none;font:inherit;color:inherit}
+.directory-search input:focus-visible {outline:none}
+.directory-search input::placeholder {color:var(--subtle)}
+.directory-search button {flex:0 0 55px;display:grid;place-items:center;border-radius:10px;color:var(--directory-navy)}
+.directory-search button:hover {background:var(--tint);color:var(--primary)}
+.directory-search button:focus-visible {outline-offset:-5px}
+.directory-trending,.directory-brands {display:flex;flex-wrap:wrap;gap:3px 11px;align-items:baseline;font-size:14px;color:var(--subtle)}
+.directory-trending {justify-content:center;margin-top:14px}
+.directory-trending a {text-decoration:underline dotted;text-underline-offset:4px}
+.directory :is(.directory-trending,.directory-brands,.directory-links) a:hover {color:var(--primary);text-decoration:underline;text-underline-offset:4px}
+
+.directory-shortcuts,.directory-browse {background:var(--surface);color:var(--foreground);border-bottom:1px solid var(--line)}
+.directory-shortcuts ul {list-style:none;margin-block:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.directory-shortcuts a {display:flex;min-height:139px;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center;font-weight:750;padding:12px 5px}
+.directory-shortcuts a span {display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:var(--tint);color:var(--directory-navy)}
+.directory-shortcuts a:hover {color:var(--primary)}
+.directory-shortcuts a:hover span {background:var(--aqua-tint);color:var(--primary)}
+.directory-browse {padding-block:28px 29px}
+.directory-columns {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.directory-bar {display:flex;align-items:stretch;flex-wrap:wrap;gap:3px;border-bottom:2px solid var(--foreground)}
+.directory-bar h2,.directory-bar a {font-size:14px;line-height:1.35;font-weight:800;letter-spacing:normal;padding:11px 15px;border-radius:11px 11px 0 0}
+.directory-bar h2 {background:var(--foreground);color:var(--surface)}
+.directory-bar a {background:var(--directory-wash);color:var(--primary)}
+.directory-bar a:hover,.directory-chips a:hover {background:var(--aqua-tint);color:var(--primary)}
+.directory-browse ul {list-style:none;margin:18px 0 0;padding:0}
+.directory-chips {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.directory-chips a {display:block;background:var(--directory-wash);color:var(--foreground);font-size:14px;font-weight:750;padding:9px 12px;border-radius:10px}
+.directory-brands {margin-top:14px}
+.directory-brands a,.directory-links a,.directory-browse-footer a {color:var(--primary)}
+.directory-links {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+.directory-browse-footer {margin-top:15px}
+.directory-browse-footer a {display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:800}
+.directory-browse-footer a:hover {text-decoration:underline;text-underline-offset:4px}
+
+.directory-journal {background:var(--directory-wash);color:var(--foreground);padding-block:28px 38px}
+.directory-section-title {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:17px}
+.directory-section-title h2 {font-size:clamp(25px,3vw,32px)}
+.directory-journal .editorial-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.3vw,28px)}
+.directory-journal .editorial-grid>a {border-radius:16px;display:flex;flex-direction:column}
+.directory-journal .editorial-grid>a:hover {border-color:var(--primary)}
+.directory-journal .editorial-grid>a:hover h3 {color:var(--primary)}
+.directory-journal .editorial-image {aspect-ratio:16/9}
+.directory-collection-image img {object-position:right center}
+.directory-journal .directory-card-copy {padding:16px 40px 20px 17px;display:flex;flex-direction:column;gap:7px}
+.directory-card-copy span {color:var(--primary);font-weight:650;font-size:14px}
+.directory-card-copy h3 {font-size:21px;line-height:1.25;letter-spacing:-.025em;text-wrap:balance}
+.directory-card-copy p {font-size:14px;color:var(--subtle)}
+.directory-store {padding-bottom:35px}
+
+@media(max-width:960px) {
+  .directory-header-links a:nth-last-child(-n+2) {display:none}
+  .header[data-home] .header-main {min-height:82px}
+}
+@media(max-width:760px) {
+  .directory-header-links {display:none}
+}
+@media(max-width:650px) {
+  .directory .directory-wrap,.header[data-home] .wrap {width:calc(100% - 28px)}
+  .directory-header-links {display:none}
+  .header[data-home] .header-main {min-height:65px;gap:8px}
+  .header[data-home] .logo {font-size:27px}
+  .header[data-home] .logo small {font-size:7px}
+  .header[data-home] .logomark {width:34px;height:34px;border-radius:9px}
+  .header[data-home] .catalog-btn {padding-inline:4px}
+  .header[data-home] .header-tools {gap:7px}
+  .directory-hero {padding-block:24px 26px}
+  .directory-search {min-height:50px}
+  .directory-shortcuts ul {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .directory-shortcuts li:nth-child(-n+2) {border-bottom:1px solid var(--line)}
+  .directory-shortcuts a {font-size:14px;min-height:105px;gap:6px}
+  .directory-shortcuts a span {width:49px;height:49px;border-radius:13px}
+  .directory-shortcuts a svg {width:28px;height:28px}
+  .directory-columns,.directory-journal .editorial-grid {grid-template-columns:1fr}
+  .directory-columns {gap:24px}
+  .directory-chips {display:flex;flex-wrap:wrap}
+  .directory-bar h2,.directory-bar a {padding-inline:10px}
+  .directory-links {font-size:14px}
+}
+@media(max-width:350px) {
+  .header[data-home] .catalog-btn span {display:none}
+  .header[data-home] .catalog-btn svg:first-child {display:block}
+}

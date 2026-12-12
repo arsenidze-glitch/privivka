@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   icons: {icon:'/privivka.svg'},
 }
 
-export const viewport: Viewport = { colorScheme:'light', themeColor:'#f5f8f9' }
+export const viewport: Viewport = { colorScheme:'light', themeColor:'#f4f6f8' }
 
 export default function RootLayout({
   children,
