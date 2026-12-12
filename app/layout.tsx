@@ -5,13 +5,13 @@ import { Header, Footer, MiniCart } from '@/components/store-shell'
 import './globals.css'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://drugs.com.ua'),
-  title: {default:'drugs.com.ua — медтехніка і товари для здоров’я',template:'%s | drugs.com.ua'},
-  description:'Демонстраційний магазин медтехніки, домашньої діагностики і товарів для догляду.',
-  icons: {icon:'/privivka.svg'},
+  metadataBase: new URL('https://zdravix.com.ua'),
+  title: {default:'Zdravix — медтехніка і товари для здоров’я',template:'%s | Zdravix'},
+  description:'Zdravix — демонстраційна вітрина медтехніки, домашньої діагностики і товарів для догляду.',
+  icons: {icon:'/zdravix.svg'},
 }
 
-export const viewport: Viewport = { colorScheme:'light', themeColor:'#f4f6f8' }
+export const viewport: Viewport = { colorScheme:'light', themeColor:'#f3f3f3' }
 
 export default function RootLayout({
   children,
