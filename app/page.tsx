@@ -22,7 +22,7 @@ export default async function Page(){
           </Link>)}
           <Link href="/offers/home-check">
             <div className="editorial-image directory-collection-image"><Image src="/health-hero.webp" fill sizes="(max-width: 650px) 95vw, (max-width: 1240px) 32vw, 380px" alt=""/></div>
-            <div className="directory-card-copy"><span>Добірка Privivka</span><h3>Домашня діагностика</h3><p>Тонометри, термометри та інші прилади для дому в одній добірці.</p></div>
+            <div className="directory-card-copy"><span>Добірка drugs.com.ua</span><h3>Домашня діагностика</h3><p>Тонометри, термометри та інші прилади для дому в одній добірці.</p></div>
             <ArrowUpRight aria-hidden="true" size={19}/>
           </Link>
         </div>
